@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Damart Store Locator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    margin:0;
+    padding:0;
+}
+
+header{
+    background:#c40000;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+.container{
+    max-width:800px;
+    margin:30px auto;
+    background:white;
+    padding:25px;
+    border-radius:8px;
+    box-shadow:0 4px 8px rgba(0,0,0,0.1);
+}
+
+input{
+    width:70%;
+    padding:10px;
+    font-size:16px;
+}
+
+button{
+    padding:10px 20px;
+    background:#c40000;
+    color:white;
+    border:none;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#900000;
+}
+
+.result{
+    margin-top:25px;
+    padding:15px;
+    background:#fafafa;
+    border-left:5px solid #c40000;
+}
+
+h2{
+    margin-top:0;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Damart Store Locator</h1>
+<p>Enter customer postcode to find nearest store</p>
+</header>
+
+<div class="container">
+<input type="text" id="postcode" placeholder="Enter Postcode (e.g. BD1, EX31)">
+<button onclick="findStore()">Search</button>
+
+<div id="result" class="result" style="display:none;"></div>
+</div>
+
+<script>
+
+const stores = [
+{
+area: "BD",
+name: "Bingley",
+address: "Damart, Bowling Green Mills, Lime Street, Bingley, BD97 1AD",
+contact: "01274 515109",
+hours: "Mon-Fri 9.30am - 5pm | Sat 10am - 4pm | Sun Closed",
+stock: "Womenswear, nightwear, thermals and underwear"
+},
+{
+area: "EX",
+name: "Barnstaple",
+address: "Banburys Department Store, 32-33 High Street, Barnstaple EX31 1BN",
+contact: "01271 31100",
+hours: "Mon-Sat 9.30am - 5pm | Sun Closed",
+stock: "Womenswear, nightwear, thermals and underwear"
+},
+{
+area: "GL",
+name: "Gloucester Garden Centre",
+address: "Bath Road, Gloucester, Gloucestershire GL10 3DP",
+contact: "01452 721081",
+hours: "Mon-Sat 9am - 6pm | Sun 10.30am - 4pm",
+stock: "Womenswear, nightwear and thermals"
+},
+{
+area: "HX",
+name: "Halifax - Harveys of Halifax",
+address: "Commercial Street, Halifax HX1 1LJ",
+contact: "01422 331188",
+hours: "Mon-Sat 9.30am - 5pm | Sun Closed",
+stock: "Womenswear, nightwear and thermals"
+},
+{
+area: "NE",
+name: "Morpeth - Heighley Gate Garden Centre",
+address: "NE61 3DA",
+contact: "01652 241065",
+hours: "Mon-Sat 9am - 6pm | Sun 10.30am - 4.30pm",
+stock: "Womenswear, nightwear and thermals"
+},
+{
+area: "CV",
+name: "Rugby - Rugby Garden Centre",
+address: "Straight Mile, Rugby CV23 9QQ",
+contact: "01788 221060",
+hours: "Mon-Sat 9am - 6pm | Sun 10.30am - 4.30pm",
+stock: "Womenswear, nightwear and thermals"
+},
+{
+area: "S",
+name: "Sheffield - Atkinsons Department Store",
+address: "78-82 The Moor, Sheffield S1 3LT",
+contact: "01142 768811",
+hours: "Mon-Sat 9am - 5.30pm | Sun 10.30am - 4.30pm",
+stock: "Womenswear, nightwear and thermals"
+},
+{
+area: "WA",
+name: "Warrington - Hancock & Wood",
+address: "25-29 Bridge St, Warrington WA1 2EZ",
+contact: "01925 630886",
+hours: "Mon-Fri 9.30am - 4.30pm | Sat 9am - 5pm | Sun 11am - 4pm",
+stock: "Womenswear, nightwear and thermals"
+}
+];
+
+function findStore(){
+let postcode = document.getElementById("postcode").value.toUpperCase().trim();
+let resultDiv = document.getElementById("result");
+
+if(postcode === ""){
+alert("Please enter a postcode");
+return;
+}
+
+// Extract first letters (postcode area)
+let areaMatch = postcode.match(/^[A-Z]+/);
+if(!areaMatch){
+alert("Invalid postcode format");
+return;
+}
+
+let area = areaMatch[0];
+
+let store = stores.find(s => area.startsWith(s.area));
+
+if(store){
+resultDiv.style.display = "block";
+resultDiv.innerHTML = `
+<h2>${store.name}</h2>
+<p><strong>Address:</strong> ${store.address}</p>
+<p><strong>Contact:</strong> ${store.contact}</p>
+<p><strong>Opening Hours:</strong> ${store.hours}</p>
+<p><strong>Stocking:</strong> ${store.stock}</p>
+`;
+}else{
+resultDiv.style.display = "block";
+resultDiv.innerHTML = "<h2>No store found in this area.</h2>";
+}
+}
+
+</script>
+
+</body>
+</html>
